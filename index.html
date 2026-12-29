@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#161222">
   <title>Grab the Mic</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./cards.js"></script>
   <script defer src="./game.js"></script>
@@ -20,6 +23,32 @@
           <button type="button" data-level="advanced">Advanced</button>
           <button type="button" data-level="expert">Expert</button>
         </div>
+      </div>
+      <button id="open-players" class="utility scoreboard-button" type="button">
+        Scoreboard mode <span id="scoreboard-state" class="state-badge" hidden>On</span>
+      </button>
+    </section>
+
+    <section id="players" class="screen" aria-labelledby="players-title" hidden>
+      <button class="utility back-button" type="button">Back</button>
+      <div class="menu">
+        <h2 id="players-title">Scoreboard mode</h2>
+        <label class="switch">
+          <input id="scoreboard-enabled" type="checkbox" role="switch"> Scoreboard mode on
+        </label>
+        <p class="hint">During a round, hold a card to show the players, then drag it to the player who sang it.</p>
+        <div class="round-length">
+          <label for="round-length">Cards per round</label>
+          <output id="round-length-value" for="round-length">25</output>
+          <input id="round-length" type="range" min="10" max="50" step="1" value="25">
+        </div>
+        <ul id="player-list" class="player-list" aria-label="Players"></ul>
+        <form id="add-player" class="add-player">
+          <input id="new-player" type="text" maxlength="16" autocomplete="off" placeholder="Player name" aria-label="New player name">
+          <button class="utility" type="submit">Add</button>
+        </form>
+        <button class="utility reset-scores" type="button">Reset scores</button>
+        <p id="players-status" role="status"></p>
       </div>
     </section>
 
@@ -38,13 +67,38 @@
 
     <section id="play" class="screen" aria-label="Game" hidden>
       <button class="utility back-button" type="button">Back</button>
+      <button id="previous" class="utility previous-button" type="button" aria-label="Previous card" hidden>
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+          <path d="M9 14 4 9l5-5" />
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+        </svg>
+      </button>
+      <button id="open-scoreboard" class="utility stats-button" type="button" aria-label="Scoreboard" hidden>
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+          <path d="M5 20V12M12 20V5M19 20v-9M3 20h18" />
+        </svg>
+      </button>
       <button id="draw" type="button">
         <span id="ready">Ready to sing?</span>
+        <span id="blank" class="card" hidden><span class="visually-hidden">Tap for the next card</span></span>
         <span id="prompt" class="card" aria-live="polite" hidden></span>
         <span id="outgoing-card" class="card" aria-hidden="true" hidden></span>
+        <span id="ring" aria-hidden="true" hidden></span>
       </button>
-      <h2 id="complete" tabindex="-1" hidden>Deck complete!</h2>
+      <div id="complete" hidden>
+        <h2 id="complete-title" tabindex="-1">Deck complete!</h2>
+        <ol id="final-ranking" class="ranking" aria-label="Final scores" hidden></ol>
+      </div>
     </section>
   </main>
+
+  <dialog id="scoreboard" aria-labelledby="scoreboard-title">
+    <h2 id="scoreboard-title">Scoreboard</h2>
+    <ol id="ranking" class="ranking"></ol>
+    <div class="dialog-actions">
+      <button class="utility reset-scores" type="button">Reset scores</button>
+      <button id="close-scoreboard" class="utility" type="button">Close</button>
+    </div>
+  </dialog>
 </body>
 </html>
