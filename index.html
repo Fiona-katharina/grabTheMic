@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161222">
+  <title>Grab the Mic</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./cards.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <main>
+    <section id="home" class="screen" aria-labelledby="title">
+      <button id="open-settings" class="utility settings-button" type="button">Settings</button>
+      <div class="menu">
+        <h1 id="title" class="neon-title">Grab the <span>Mic</span></h1>
+        <div class="choices">
+          <button type="button" data-level="beginner">Beginner</button>
+          <button type="button" data-level="advanced">Advanced</button>
+          <button type="button" data-level="expert">Expert</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="screen" aria-labelledby="settings-title" hidden>
+      <button class="utility back-button" type="button">Back</button>
+      <div class="menu">
+        <h2 id="settings-title">Settings</h2>
+        <fieldset>
+          <legend>Card languages</legend>
+          <label><input type="checkbox" value="en" checked> English</label>
+          <label><input type="checkbox" value="de" checked> German</label>
+        </fieldset>
+        <p id="settings-status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="play" class="screen" aria-label="Game" hidden>
+      <button class="utility back-button" type="button">Back</button>
+      <button id="draw" type="button">
+        <span id="ready">Ready to sing?</span>
+        <span id="prompt" class="card" aria-live="polite" hidden></span>
+        <span id="outgoing-card" class="card" aria-hidden="true" hidden></span>
+      </button>
+      <h2 id="complete" tabindex="-1" hidden>Deck complete!</h2>
+    </section>
+  </main>
+</body>
+</html>
